@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+
+# Local files
+.env
+.env.*
+gcp-key.json
+
+# OS
+.DS_Store
+Thumbs.db

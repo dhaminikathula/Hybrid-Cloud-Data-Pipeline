@@ -1,0 +1,23 @@
+services:
+  localstack:
+    image: localstack/localstack:3.0
+    container_name: localstack_main
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs,dynamodb
+      - DEBUG=1
+      - TMPDIR=/var/lib/localstack/tmp
+    volumes:
+      - "./localstack_data:/var/lib/localstack"
+
+  bridge:
+    image: hybrid-cloud-data-pipeline-bridge
+    container_name: bridge_app
+    depends_on:
+      - localstack
+    volumes:
+      - "./gcp-key.json:/app/gcp-key.json"
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json
+
