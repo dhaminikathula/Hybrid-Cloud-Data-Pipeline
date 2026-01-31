@@ -1,20 +1,12 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.env
+# Secrets
+gcp-key.json
+gcp-key.json.json
+
+# LocalStack
+localstack_data/
 
 # Terraform
 .terraform/
+terraform/.terraform.lock.hcl
 terraform.tfstate
 terraform.tfstate.backup
-
-# Local files
-.env
-.env.*
-gcp-key.json
-
-# OS
-.DS_Store
-Thumbs.db
