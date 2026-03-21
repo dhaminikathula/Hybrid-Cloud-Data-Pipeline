@@ -1,165 +1,83 @@
-   Hybrid Cloud Data Pipeline
+Hybrid Cloud Data Pipeline
+🔹 Project Overview
 
-Docker · LocalStack · AWS SQS · Python · Terraform
+This project demonstrates a Hybrid Cloud Data Pipeline that simulates AWS services locally using LocalStack, orchestrated via Docker Compose, and provisioned using Terraform.
+The system is designed to model real-world cloud data ingestion and event-driven processing patterns.
 
- Project Overview :-
+🏗️ Architecture
 
-This project demonstrates a Hybrid Cloud Data Pipeline using containerized services and cloud service emulation.
-The goal is to simulate event-driven data flow in a hybrid cloud environment by integrating AWS-style services locally and processing messages using a Dockerized Python bridge service.
+Flow:
 
-The pipeline showcases how modern cloud architectures can be designed, deployed, and validated locally before production deployment.
+Events are generated and pushed to Amazon SQS (simulated via LocalStack)
 
-Architecture Overview :-
+A Python Bridge Application consumes messages from SQS
 
-The system follows a decoupled, event-driven architecture:
-Producer → AWS SQS (LocalStack) → Bridge Service (Docker) → Consumer Logic
+The architecture is designed to forward events to external systems (e.g., GCP Pub/Sub – conceptual layer)
 
-Key Characteristics:
+Infrastructure is provisioned using Terraform (IaC)
 
- -> Loose coupling using message queues
- -> Cloud-agnostic design
- -> Fully containerized execution
- -> Local cloud service emulation
+🧰 Tech Stack
 
-Components Used :-
-1️⃣ Docker
+Docker & Docker Compose – Container orchestration
 
-Used to containerize the bridge service.
-Ensures consistent runtime across systems.
-Simplifies deployment and isolation.
+Terraform – Infrastructure as Code
 
-2️⃣ LocalStack
+LocalStack – AWS service emulation
 
-Emulates AWS services locally.
-Used to simulate AWS SQS.
-Enables cloud testing without real AWS credentials.
+AWS Services – SQS, S3, DynamoDB (simulated)
 
-3️⃣ AWS SQS (via LocalStack)
+Python – Bridge application
 
-Acts as the message broker.
-Stores and delivers messages asynchronously.
-Enables event-driven communication.
+GitHub – Version control
 
-4️⃣ Python Bridge Service
-
-Runs inside a Docker container.
-Connects to SQS.
-Responsible for consuming and processing messages.
-
-5️⃣ Terraform
-
-Used for Infrastructure-as-Code (IaC).
-Demonstrates how cloud resources can be provisioned declaratively.
-Supports reproducible infrastructure setup.
-
-📂 Project Structure
+📁 Project Structure
 Hybrid-Cloud-Data-Pipeline/
-│── docker-compose.yml
-│── Dockerfile
-│── README.md
-│── .env.example
-│── test-event.json
-│── sqs-policy.json
-│── notification.json
-│── submission.json
 │
+├── docker-compose.yml
+├── Dockerfile
 ├── src/
 │   └── bridge/
 │       └── bridge.py
-│
-└── terraform/
-    ├── providers.tf
-    ├── variables.tf
-    ├── localstack.tf
-    ├── terraform.tfstate
+├── terraform/
+│   ├── providers.tf
+│   ├── variables.tf
+│   └── localstack.tf
+├── notification.json
+├── sqs-policy.json
+├── test-event.json
+└── README.md
 
-⚙️ How the Pipeline Works :-
-
--> LocalStack runs AWS-like services locally
--> SQS queue is created to accept messages
--> Test messages are published to SQS
--> Bridge service runs inside Docker
--> The bridge connects to SQS and listens for messages
--> Messages are consumed and acknowledged
--> The pipeline validates end-to-end message flow
-
-▶️ Execution Flow
-Step 1: Start Services
+🚀 How to Run Locally
+1️⃣ Start Services
 docker-compose up -d --build
 
-Step 2: Create SQS Queue
-aws sqs create-queue \
-  --queue-name data-processing-queue \
-  --endpoint-url=http://localhost:4566
+2️⃣ Verify Containers
+docker ps
 
-Step 3: Send Test Message
+3️⃣ Send Test Message to SQS
 aws sqs send-message \
   --queue-url http://localhost:4566/000000000000/data-processing-queue \
-  --message-body '{"event":"test","source":"hybrid-pipeline"}' \
+  --message-body '{"bucket":"hybrid-cloud-bucket","key":"test-event.json"}' \
   --endpoint-url=http://localhost:4566
 
-Step 4: Validate Bridge Execution
+🧠 Key Learnings
 
-The bridge service runs inside Docker and consumes messages from SQS.
+Hands-on experience with Hybrid Cloud architecture
 
-✅ Validation & Testing :-
+Practical usage of Infrastructure as Code
 
-Infrastructure provisioning verified using Terraform.
-SQS queue creation and message publishing validated via AWS CLI.
-Bridge service execution confirmed inside Docker container.
-Message lifecycle (receive → process → delete) successfully demonstrated.
+Understanding of event-driven systems
 
-⚠️ Note on Logging :-
-
-Due to stdout buffering behavior in Docker Desktop on Windows, real-time logs may not appear using docker logs.
-To validate execution, the bridge service was directly executed inside the running container, confirming correct functionality.
-
-This is a platform-specific behavior, not a pipeline or logic issue.
-
-🎯 Learning Outcomes :-
-
-Through this project, the following concepts were practically implemented:
-
-Hybrid cloud architecture design
-
-Event-driven systems using message queues
-
-Docker containerization
-
-Cloud service emulation using LocalStack
-
-Infrastructure as Code with Terraform
+Local cloud simulation without real AWS costs
 
 Debugging real-world DevOps issues
 
-🧠 Key Takeaways:-
+🔐 Security Note
 
-Cloud pipelines can be fully tested locally
+All secrets and local runtime artifacts are excluded using .gitignore.
+This repository follows GitHub security best practices.
 
-Message queues enable scalable and resilient systems
+👩‍💻 Author
 
-Docker simplifies service portability
-
-Infrastructure as Code ensures reproducibility
-
-Real-world systems often face platform-specific constraints
-
-🏁 Conclusion
-
-This project successfully demonstrates a hybrid cloud data pipeline using industry-relevant tools and practices.
-It highlights how cloud-native architectures can be designed, deployed, and validated in a local development environment, providing a strong foundation for real-world cloud applications.
-
-📎 Future Enhancements
-
-Integrate Google Cloud Pub/Sub
-
-Persist processed records in a database
-
-Add monitoring and logging
-
-Extend pipeline for real-time data ingestion
-
-👨‍💻 Author
-
-Dhamini Sri Raja Jahnavi Kathula
-B.Tech – Data Science
+Dhamini Kathula
+Hybrid Cloud & Data Engineering Enthusiast
